@@ -117,7 +117,7 @@ details .a{padding:0 16px 14px;color:var(--muted);font-size:15px}
 .seats{margin:10px 0 2px;font:700 15px/1.3 inherit;color:#b5470f;display:flex;align-items:center;gap:8px}.seats:before{content:'';width:9px;height:9px;border-radius:50%;background:#e8590c;box-shadow:0 0 0 4px rgba(232,89,12,.18)}.btn.nf{background:var(--sage,#E3EEE6);color:var(--green-d,#0F5D43);border:1.5px dashed var(--green,#12805D);flex-direction:column;gap:2px;line-height:1.2}
 .btn.nf small{display:block;font-weight:500;font-size:13px;opacity:.85}
 .tlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tlist div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.tlist b{display:block;font-size:15px}
-</style></head><body>
+#watchClip{display:flex;align-items:center;gap:14px;padding:8px 16px;width:100%;font:inherit;font-weight:bold;text-align:left;background:#f8f5ec;border:0;color:#153e31;cursor:pointer}#watchClip span{display:grid;place-items:center;width:82px;height:54px;background:linear-gradient(#0002,#0003),url(video-cover.jpg) center 32%/cover;color:white;border-radius:10px}#clipBox{background:#101412;color:white;padding:0;border:0;border-radius:12px}#clipBox::backdrop{background:#000b}#clipBox video{display:block;width:min(390px,88vw);max-height:74vh}#clipBox button{display:block;margin-left:auto;background:transparent;border:0;color:white;padding:12px;cursor:pointer}</style></head><body>
 <div class="top"><div class="app pad"><div class="in">
  <div class="brand"><img id="mk" src="" alt=""><b>ВСЁ ДЛЯ<span>МАСТЕРА</span></b></div>
  <button class="btn s o" id="askTop">Спросить</button>
@@ -186,7 +186,7 @@ function rowHtml(k){var p=P[k],w=num(p.works),m=num(p.mats);
 
 function fbk(im){if(im.getAttribute('data-fb'))return;im.setAttribute('data-fb','1');var s=im.getAttribute('src');im.src=s.replace(/^img\//,'');}
 var V={};
-V.home=function(){return ''+
+V.home=function(){return ''+"<button type=\"button\" id=\"watchClip\"><span aria-hidden=\"true\">▶</span>Как считает таблица</button>"+
 '<section class="hero"><div class="pad"><div class="txt"><div class="eyebrow">Таблицы Excel для мастеров</div>'+
 '<h1>Смета, допсоглашение и акт в одной таблице</h1>'+
 '<p class="lead">28 направлений: электрика, сантехника, отделка, кровля, строительство, мастер на час и другие. Впишите объём работ, остальное посчитается само.</p>'+
@@ -273,4 +273,5 @@ if(TGW){try{TGW.expand();TGW.setHeaderColor('#F6F2E6');TGW.setBackgroundColor('#
 if(W){try{W.ready&&W.ready();}catch(e){}try{W.BackButton&&W.BackButton.onClick(back);}catch(e){}}
 $('#mk').src=U('img/mark.webp');
 render('home');
-</script></body></html>
+</script><dialog id="clipBox" aria-label="Как считает таблица"><button type="button" id="closeClip">Закрыть ×</button><video controls playsinline preload="none" poster="video-cover.jpg" src="table-demo.mp4"></video></dialog>
+<script>(function(){const box=document.getElementById('clipBox'),v=box.querySelector('video');document.addEventListener('click',function(e){if(e.target.closest('#watchClip')){box.showModal();v.play().catch(function(){});}else if(e.target===box||e.target.closest('#closeClip'))box.close();});box.addEventListener('close',function(){v.pause();});})();</script></body></html>
